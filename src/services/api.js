@@ -1,17 +1,20 @@
-// frontend/src/services/api.js
 import axios from "axios";
 
-// change if your backend runs on a different host/port
+// ✅ Updated baseURL to your deployed backend
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://scaams-backend.onrender.com/api",
 });
 
-// If you stored auth after login, e.g. localStorage.setItem('auth', JSON.stringify({ token, role, user }))
+// ✅ Automatically attach JWT token from localStorage (if exists)
 API.interceptors.request.use((config) => {
   try {
     const auth = JSON.parse(localStorage.getItem("auth"));
-    if (auth?.token) config.headers.Authorization = `Bearer ${auth.token}`;
-  } catch {}
+    if (auth?.token) {
+      config.headers.Authorization = `Bearer ${auth.token}`;
+    }
+  } catch (error) {
+    console.error("Auth token error:", error);
+  }
   return config;
 });
 
